@@ -7,12 +7,15 @@ import {
   Animated,
   Easing,
   Image,
+  Platform,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { NavigationBar } from 'expo-navigation-bar';
 import { ChevronDown, User, Car, Check } from 'lucide-react-native';
 import { router } from 'expo-router';
 import { useTranslation, Lang } from '@/hooks/useTranslation';
-import { BG_GRADIENT, BG_DARK, BG_MID, BG_DEEP, GOLD_GRADIENT } from '@/lib/theme';
+
+const AUTH_BACKGROUND = '#FFC800';
 
 const LANG_LABEL: Record<Lang, string> = {
   kk: 'Қазақша',
@@ -71,10 +74,7 @@ export default function HomeScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={['#FFD700', '#FFC800']}
-        style={styles.background}
-      />
+      {Platform.OS === 'android' ? <NavigationBar style="dark" /> : null}
 
       <View style={styles.langWrap}>
         <TouchableOpacity
@@ -152,8 +152,7 @@ export default function HomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
-  background: { ...StyleSheet.absoluteFill },
+  container: { flex: 1, backgroundColor: AUTH_BACKGROUND },
   langWrap: {
     position: 'absolute',
     top: 56,

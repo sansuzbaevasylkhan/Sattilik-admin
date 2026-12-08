@@ -5,12 +5,15 @@ import {
   StyleSheet,
   TouchableOpacity,
   Animated,
+  Platform,
 } from 'react-native';
 import { MapPin, Shield, Clock } from 'lucide-react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { NavigationBar } from 'expo-navigation-bar';
 import { router } from 'expo-router';
 import { useTranslation } from '@/hooks/useTranslation';
-import { BG_GRADIENT, BG_DARK, GOLD_GRADIENT, GOLD_SOFT_FILL, GOLD_SOFT_BORDER, GOLD_FOCUSED_BORDER, GOLD_STRONG_FILL } from '@/lib/theme';
+
+const AUTH_BACKGROUND = '#FFC800';
 
 const ICONS = [MapPin, Shield, Clock];
 
@@ -73,10 +76,7 @@ export default function OnboardingScreen() {
 
   return (
     <View style={styles.container}>
-      <LinearGradient
-        colors={['#FFD700', '#FFC800']}
-        style={styles.background}
-      />
+      {Platform.OS === 'android' ? <NavigationBar style="dark" /> : null}
 
       <View style={styles.skipContainer}>
         <TouchableOpacity onPress={skipToEnd} activeOpacity={0.7}>
@@ -135,9 +135,7 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  background: {
-    ...StyleSheet.absoluteFill,
+    backgroundColor: AUTH_BACKGROUND,
   },
   skipContainer: {
     paddingTop: 60,
