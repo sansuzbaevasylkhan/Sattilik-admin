@@ -313,7 +313,7 @@ export default function DriverOrderScreen() {
   const previewDriverLng = driverPos?.lng ?? null;
   const previewPickupLat = mapPickup?.lat ?? null;
   const previewPickupLng = mapPickup?.lng ?? null;
-  const previewRoute = mode === 'list' && previewRouteState?.orderId === mapOrder?.id
+  const previewRoute = mode === 'list' && previewRouteState !== null && mapOrder !== null && previewRouteState.orderId === mapOrder.id
     ? previewRouteState.route
     : null;
 
