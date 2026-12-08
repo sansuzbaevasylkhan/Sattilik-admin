@@ -56,6 +56,12 @@
           }
         }
       ],
+      [
+        "expo-navigation-bar",
+        {
+          "enforceContrast": false
+        }
+      ],
       "@maplibre/maplibre-react-native",
       [
         "expo-notifications",

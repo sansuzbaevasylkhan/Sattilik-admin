@@ -14,6 +14,7 @@ import {
   Linking,
 } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { NavigationBar } from 'expo-navigation-bar';
 import { User, Car, ChevronLeft, Send, ExternalLink } from 'lucide-react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { setUser } from '@/store/userStore';
@@ -21,7 +22,6 @@ import { buildTelegramStartLink } from '@/lib/telegram';
 import { invokePushEvent } from '@/lib/notifications';
 import { useTranslation } from '@/hooks/useTranslation';
 import {
-  BG_GRADIENT,
   GOLD_GRADIENT,
   GOLD_GRADIENT_DISABLED,
   GOLD_SOFT_FILL,
@@ -34,6 +34,7 @@ import {
 
 const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL!.trim();
 const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!.trim();
+const REGISTER_BACKGROUND = '#FFC800';
 
 type Role = 'passenger' | 'driver' | null;
 type Step = 'role' | 'phone' | 'code' | 'telegram' | 'driverDetails';
@@ -391,10 +392,7 @@ export default function RegisterScreen() {
       style={styles.container}
       behavior={Platform.OS === 'web' ? undefined : 'padding'}
     >
-      <LinearGradient
-        colors={BG_GRADIENT}
-        style={styles.background}
-      />
+      {Platform.OS === 'android' ? <NavigationBar style="dark" /> : null}
 
       <View style={styles.header}>
         <TouchableOpacity onPress={handleBack} activeOpacity={0.7}>
@@ -769,9 +767,7 @@ export default function RegisterScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-  },
-  background: {
-    ...StyleSheet.absoluteFill,
+    backgroundColor: REGISTER_BACKGROUND,
   },
   header: {
     paddingTop: 60,
@@ -828,7 +824,7 @@ const styles = StyleSheet.create({
   },
   roleCard: {
     flex: 1,
-    backgroundColor: '#FFC800',
+    backgroundColor: REGISTER_BACKGROUND,
     borderRadius: 20,
     padding: 24,
     alignItems: 'center',
@@ -880,7 +876,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   inputContainer: {
-    backgroundColor: '#FFC800',
+    backgroundColor: REGISTER_BACKGROUND,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: '#D4AF37',
@@ -932,7 +928,7 @@ const styles = StyleSheet.create({
     alignItems: 'stretch',
   },
   telegramCard: {
-    backgroundColor: '#FFC800',
+    backgroundColor: REGISTER_BACKGROUND,
     borderRadius: 20,
     padding: 24,
     alignItems: 'center',
@@ -1022,7 +1018,7 @@ const styles = StyleSheet.create({
     width: 60,
     height: 64,
     borderRadius: 14,
-    backgroundColor: '#FFC800',
+    backgroundColor: REGISTER_BACKGROUND,
     borderWidth: 2,
     borderColor: '#D4AF37',
     justifyContent: 'center',
@@ -1034,7 +1030,7 @@ const styles = StyleSheet.create({
   },
   codeDigitBoxError: {
     borderColor: '#D4AF37',
-    backgroundColor: '#FFC800',
+    backgroundColor: REGISTER_BACKGROUND,
   },
   codeDigitText: {
     fontSize: 28,
